@@ -1,0 +1,28 @@
+.nav {
+  --bg: var(--about-night); --fg: var(--white); --on: var(--about-red); --on-fg: var(--white);
+  --focus: var(--fg);
+  position: sticky; top: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between;
+  height: var(--nav-h); padding: 0 max(20px, calc((100% - 1312px) / 2)); background: var(--bg); color: var(--fg);
+  transition: background-color 0.2s linear, color 0.2s linear;
+}
+.nav[data-universe='resume'] { --bg: var(--resume-sky); --fg: var(--resume-navy); --on: var(--resume-blue); }
+.nav[data-universe='projects'] { --bg: var(--projects-plum); --fg: var(--projects-cream); --on: var(--projects-marigold); --on-fg: var(--projects-plum); }
+.nav[data-universe='blog'] { --bg: var(--blog-black); --on: var(--blog-yellow); --on-fg: var(--blog-black); }
+.nav[data-universe='contact'] { --bg: var(--contact-mist); --fg: var(--contact-plum); --on: var(--contact-plum); }
+.nav a { color: inherit; text-decoration: none; font-weight: 700; }
+.nav-name { font-size: 1.125rem; padding: 8px 0; }
+.nav ul { display: flex; gap: 8px; }
+.nav li a { display: flex; align-items: center; min-height: 44px; padding: 0 16px; border: 2px solid transparent; }
+.nav li a:hover { border-color: currentColor; }
+.nav li a[aria-current] { background: var(--on); color: var(--on-fg); border-color: var(--on); }
+.nav-toggle { display: none; }
+
+@media (max-width: 767px) {
+  .nav-toggle {
+    order: 1; display: block; min-width: 84px; min-height: 44px; border: 2px solid currentColor; background: none;
+    color: inherit; font: 700 1rem var(--body); cursor: pointer;
+  }
+  .nav ul { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; padding: 8px 20px 16px; background: var(--bg); border-bottom: 4px solid var(--on); }
+  .nav ul.open { display: flex; }
+  .nav li a { min-height: 48px; }
+}

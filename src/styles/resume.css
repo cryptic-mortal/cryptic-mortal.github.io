@@ -1,0 +1,61 @@
+.resume { background: var(--resume-navy); color: var(--resume-navy); --focus: var(--resume-navy); --display: 'Oxanium', var(--body); }
+.resume picture { display: block; }
+.resume-art { width: 100%; }
+.resume-head { padding: 32px 20px 0; background: var(--resume-blue); color: var(--white); --focus: var(--white); }
+.resume-head h2 { font: 800 clamp(3rem, 12cqw, 6rem) / 1 var(--display); }
+.resume-intro { margin-top: 16px; font-size: 1.125rem; }
+.resume-cta { margin-top: 24px; }
+.resume-head + .resume-panels { display: grid; gap: 24px; padding: 24px 16px 64px; }
+.resume picture + .resume-head { padding-bottom: 8px; }
+.resume .stage { display: flex; flex-direction: column; }
+.resume picture { order: 1; background: var(--resume-blue); }
+.resume-head { order: 0; }
+.resume-panels { order: 2; }
+.resume-art { aspect-ratio: 1010 / 520; object-fit: cover; object-position: 82% top; }
+
+.card { padding: 24px 20px; box-shadow: 6px 6px 0 var(--resume-blue); }
+.card h3 { font: 700 1.75rem/1.2 var(--display); margin-bottom: 24px; }
+.card-timeline { background: var(--resume-sky); }
+.card-cp { background: var(--resume-flare); }
+.card-skills { background: var(--resume-haze); }
+.strong, .card dt { font-weight: 700; }
+.small { font-size: 1rem; font-weight: 500; }
+.year { font: 800 2.5rem/1 var(--display); margin-bottom: 12px; }
+.card-timeline ol > li { position: relative; margin-left: 9px; padding: 0 0 28px 28px; border-left: 4px solid var(--resume-navy); }
+.card-timeline ol > li::before { content: ''; position: absolute; left: -13px; top: 9px; width: 18px; height: 18px; background: var(--resume-blue); border: 4px solid var(--white); outline: 3px solid var(--resume-navy); transform: rotate(45deg); }
+.card-timeline ol > li:first-child::before { background: var(--resume-flare); }
+.card-timeline ol > li:last-child { padding-bottom: 0; }
+.card-timeline ul > li + li { margin-top: 14px; }
+.stat { display: block; font: 800 4.5rem/1 var(--display); color: var(--white); -webkit-text-stroke: 7px var(--resume-navy); paint-order: stroke fill; }
+.stat-big { font-size: 6.5rem; }
+.card-cp li + li { margin-top: 20px; padding-top: 16px; border-top: 3px solid var(--resume-navy); }
+.card-cp li > span { display: block; }
+.card-skills h3 { font-size: 2.5rem; }
+.card-skills dl > div + div { margin-top: 16px; padding-top: 16px; border-top: 3px solid var(--resume-navy); }
+
+@media (min-width: 768px) {
+  .resume-head { padding: 48px 40px 0; }
+  .resume-head + .resume-panels { grid-template-columns: 1fr 1fr; padding: 32px 40px 96px; }
+  .resume-panels { display: grid; }
+  .card-timeline { grid-column: 1 / -1; }
+  .card { padding: 32px; }
+}
+
+@media (min-width: 1200px) {
+  .resume .stage { display: block; --u: calc(100cqw / 1440); height: calc(1630 * var(--u)); }
+  .resume-art { position: absolute; top: 0; left: 0; aspect-ratio: auto; }
+  .resume-head, .resume-head + .resume-panels, .resume-panels, .card { display: block; padding: 0; margin: 0; background: none; box-shadow: none; }
+  .resume .card ol, .resume .card ul, .resume .card li, .resume .card dl { display: block; position: static; margin: 0; padding: 0; border: 0; }
+  .resume .card li::before { content: none; }
+  .resume .card-skills dl > div { margin: 0; padding: 0; border: 0; }
+  .resume .at { position: absolute; margin: 0; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u)); font-size: max(16px, calc(20 * var(--u))); line-height: 1.5; }
+  .resume .resume-head h2 { --x: 64; --y: 58; --w: 560; font-size: calc(112 * var(--u)); line-height: 1; }
+  .resume .resume-intro { --x: 64; --y: 312; --w: 440; }
+  .resume .resume-cta { --x: 64; --y: 366; --w: 320; }
+  .resume .card h3.at { font-size: calc(32 * var(--u)); line-height: 1.2; }
+  .resume .card-skills h3.at { font-size: calc(48 * var(--u)); }
+  .resume .at.small { font-size: max(16px, calc(16 * var(--u))); }
+  .resume .at.year { font-size: calc(50 * var(--u)); line-height: 1; }
+  .resume .at.stat { font-size: calc(92 * var(--u)); line-height: 1.2; -webkit-text-stroke-width: calc(8 * var(--u)); }
+  .resume .at.stat-big { font-size: calc(144 * var(--u)); }
+}
