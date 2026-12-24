@@ -1,5 +1,6 @@
-import { Component, lazy, Suspense, useEffect, useId, useMemo, useRef, type ReactNode } from 'react'
-import type { GameLoader } from '../config'
+import { Component, lazy, Suspense, useEffect, useId, useMemo, useRef, type ComponentType, type ReactNode } from 'react'
+
+type GameLoader = () => Promise<{ default: ComponentType<{ onClose: () => void }> }>
 
 class LoadError extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }
@@ -37,14 +38,14 @@ export default function GameDialog({ title, load, onClose }: { title: string; lo
       }}
     >
       <div className="game-bar">
-        <h4 id={heading}>{title}</h4>
-        <button type="button" onClick={onClose}>
+        <h2 id={heading}>{title}</h2>
+        <button type="button" className="button quiet" onClick={onClose}>
           Close
         </button>
       </div>
       <div className="game-body">
         <LoadError>
-          <Suspense fallback={<p role="status">Dealing the cards...</p>}>
+          <Suspense fallback={<p role="status">Loading the game...</p>}>
             <Game onClose={onClose} />
           </Suspense>
         </LoadError>

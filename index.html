@@ -1,27 +1,333 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Manthan Bagade (cryptic-mortal)</title>
-    <meta name="description" content="Portfolio of Manthan Bagade, computer science student at IIT Guwahati. Systems, ML, and whatever I get curious about next." />
-    <meta name="theme-color" content="#17122B" />
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      media="print"
-      onload="this.media='all'"
-      href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat+Brush&family=Comic+Neue:wght@700&family=Familjen+Grotesk:wght@400;500;700&family=Oxanium:wght@700;800&family=Permanent+Marker&family=Sedgwick+Ave+Display&family=Shrikhand&family=Special+Elite&display=swap"
-    />
-    <noscript>
-      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;700&display=swap" />
-    </noscript>
-  </head>
-  <body>
-    <div id="root"></div>
-    <noscript>This portfolio needs JavaScript. Find me at github.com/cryptic-mortal.</noscript>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manthan Bagade, systems and ML engineer</title>
+<meta name="description" content="Manthan Bagade works on systems and machine learning, and studies computer science at IIT Guwahati.">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Manthan Bagade, systems and ML engineer">
+<meta property="og:description" content="Manthan Bagade works on systems and machine learning, and studies computer science at IIT Guwahati.">
+<meta property="og:url" content="https://cryptic-mortal.github.io/">
+<script>
+  // Set the theme before first paint. Dark is the default.
+  document.documentElement.classList.add('js');
+  try { if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&family=Literata:opsz,wght@7..72,400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/src/styles/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="frame">
+  <header class="side">
+    <h1 class="name"><a href="#about">Manthan Bagade</a></h1>
+    <nav class="nav" aria-label="Main">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#resume">Resume</a></li>
+        <li><a href="#writing">Writing</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="theme needs-js" type="button" id="theme">Use light theme</button>
+  </header>
+
+  <div class="page">
+    <main id="main" tabindex="-1">
+
+      <section class="view" id="about" aria-labelledby="about-h">
+        <h2 class="statement" id="about-h" tabindex="-1">I work on systems and ML.</h2>
+        <div class="about-grid">
+          <div class="prose">
+            <p>I study computer science at IIT Guwahati and lead machine learning at its Coding Club. I like walking into fields I know nothing about and staying until I do.</p>
+            <p>Right now I’m leading onnxcc with the Coding Club. It’s ongoing, and the details are not public yet.</p>
+            <div class="actions">
+              <a class="button" href="#work">See my work</a>
+              <a href="./Manthan-Bagade-Resume.pdf" download>Download resume (PDF)</a>
+            </div>
+          </div>
+          <dl class="facts">
+            <div><dt>Studying</dt><dd>B.Tech, Computer Science and Engineering, class of 2028. CGPA&nbsp;9.5</dd></div>
+            <div><dt>Leading</dt><dd>Machine Learning Head, Coding Club, with a core team of 20</dd></div>
+            <div><dt>Codeforces</dt><dd>Expert, peak 1600</dd></div>
+            <div><dt>JEE Advanced 2024</dt><dd>All India Rank 490</dd></div>
+          </dl>
+        </div>
+        <div class="selected">
+          <h3 class="sub">Selected work</h3>
+          <ul>
+            <li><a href="#work/syrinx-3b"><strong>Syrinx-3B</strong><span>Live Hindi to English speech</span><span class="amount">One step every 80 ms</span></a></li>
+            <li><a href="#work/nashcore"><strong>NashCore</strong><span>Leduc poker solver in C++20</span><span class="amount">6.3 million games a second</span></a></li>
+            <li><a href="#work/vortex"><strong>V.O.R.T.E.X</strong><span>Portfolio manager that explains its trades</span><span class="amount">31.92% a year in testing</span></a></li>
+            <li><a href="#work/mnemos32"><strong>MNEMOS32</strong><span>Dual-core RISC-V processor in Verilog</span><span class="amount">Two cores kept in sync</span></a></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="view" id="work" aria-labelledby="work-h">
+        <div class="head">
+          <div>
+            <h2 class="title" id="work-h" tabindex="-1">Work</h2>
+            <p class="lead">Eleven projects in systems and machine learning. Open a row for more.</p>
+          </div>
+          <button class="button quiet needs-js" type="button" id="all">Open all</button>
+        </div>
+
+        <div class="group lead-work">
+          <h3 class="sub">Main projects</h3>
+          <div class="rows">
+            <article class="entry" id="work/onnxcc">
+              <div class="entry-bar"><h4>onnxcc</h4><p class="what">I lead this with Coding Club, IIT Guwahati. Details are not public yet.</p><span class="amount">Ongoing</span></div>
+            </article>
+
+            <details class="entry" id="work/syrinx-3b" open>
+              <summary class="entry-bar"><h4>Syrinx-3B</h4><span class="what">Live Hindi to English speech, in one model</span><span class="amount">One step every 80 ms</span><span class="entry-sign" aria-hidden="true"></span></summary>
+              <div class="entry-more">
+                <div class="entry-text">
+                  <p>It hears Hindi, or Hindi mixed with English, and speaks English while the person is still talking. It writes the English text too.</p>
+                  <p>Built for Sarvam’s problem statement at Inter IIT Tech Meet 15.0, by fine-tuning Sarvam’s 3.13-billion-parameter base checkpoint.</p>
+                  <p class="tech">PyTorch, Moshi, speech-to-speech, SFT, RL</p>
+                  <div class="actions"><a href="https://huggingface.co/cryptic-mortal/syrinx-3B">View on Hugging Face</a></div>
+                </div>
+                <div class="entry-side">
+                  <table class="results">
+                    <caption>Against the base checkpoint</caption>
+                    <thead><tr><th scope="col">Metric</th><th scope="col" class="n">Base</th><th scope="col" class="n">Syrinx-3B</th></tr></thead>
+                    <tbody>
+                      <tr class="set"><th colspan="3" scope="rowgroup">Improved</th></tr>
+                      <tr><th scope="row">BLEU</th><td>36.63</td><td>46.00</td></tr>
+                      <tr><th scope="row">Average lag behind the speaker <small>Median over clips</small></th><td>5.24 s</td><td>3.17 s</td></tr>
+                      <tr><th scope="row">Number and date F1</th><td>0.761</td><td>0.872</td></tr>
+                    </tbody>
+                    <tbody>
+                      <tr class="set"><th colspan="3" scope="rowgroup">Did not improve</th></tr>
+                      <tr><th scope="row">XCOMET-XL</th><td>0.613</td><td>0.580</td></tr>
+                      <tr><th scope="row">Name F1</th><td>0.794</td><td>0.784</td></tr>
+                    </tbody>
+                  </table>
+                  <p class="tech">Our own 1,000 hard held-out clips. Lower is better for lag, higher for the rest.</p>
+                </div>
+<!-- include src/figures/syrinx.html -->
+              </div>
+            </details>
+
+            <div class="playable">
+            <button class="button quiet play needs-js" type="button" id="play" aria-label="Play against it: NashCore">Play against it</button>
+            <details class="entry" id="work/nashcore">
+              <summary class="entry-bar"><h4>NashCore</h4><span class="what">A Leduc poker solver that learns by playing itself</span><span class="amount">6.3 million games a second</span><span class="entry-sign" aria-hidden="true"></span></summary>
+              <div class="entry-more">
+                <div class="entry-text">
+                  <p>It learns by self-play, using MCCFR on lock-free threads. Four threads play 6.3 million games a second. Eight manage four million.</p>
+                </div>
+                <div class="entry-side">
+                  <p class="tech">C++20, lock-free threads, MCCFR</p>
+                  <div class="actions"><a href="https://github.com/cryptic-mortal/nash-core">View NashCore code</a></div>
+                </div>
+<!-- include src/figures/nashcore.html -->
+              </div>
+            </details>
+            </div>
+
+            <details class="entry" id="work/vortex">
+              <summary class="entry-bar"><h4>V.O.R.T.E.X</h4><span class="what">A portfolio manager that explains its trades</span><span class="amount">31.92% a year in testing</span><span class="entry-sign" aria-hidden="true"></span></summary>
+              <div class="entry-more">
+                <div class="entry-text">
+                  <p>It returned 31.92% a year in testing, after transaction costs, against 9.05% for the NIFTY 50.</p>
+                  <p>I did the data analysis, the LSTM and graph model integration, the transaction costs and all of the explainability.</p>
+                </div>
+                <div class="entry-side">
+                  <p class="tech">Actor-critic RL (PPO), inverse RL, graph attention, LSTM, sparse autoencoders</p>
+                  <div class="actions"><a href="https://github.com/cryptic-mortal/V.O.R.T.E.X">View V.O.R.T.E.X code</a></div>
+                </div>
+<!-- include src/figures/vortex.html -->
+              </div>
+            </details>
+
+            <details class="entry" id="work/mnemos32">
+              <summary class="entry-bar"><h4>MNEMOS32</h4><span class="what">A dual-core RISC-V processor</span><span class="amount">Two cores kept in sync</span><span class="entry-sign" aria-hidden="true"></span></summary>
+              <div class="entry-more">
+                <div class="entry-text">
+                  <p>The five-stage pipeline has hazard detection and forwarding, with a multi-cycle multiplier and divider. Atomic instructions keep the two cores in sync.</p>
+                </div>
+                <div class="entry-side">
+                  <p class="tech">Verilog, RV32IMA</p>
+                  <div class="actions"><a href="https://github.com/cryptic-mortal/MNEMOS-32">View MNEMOS32 code</a></div>
+                </div>
+<!-- include src/figures/mnemos.html -->
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <div class="group">
+          <h3 class="sub">Smaller projects</h3>
+          <div class="rows">
+            <details class="entry" id="work/demeter">
+              <summary class="entry-bar"><h4>Demeter</h4><span class="what">AI agents that run a hydroponic farm</span><span class="with">Python, PyTorch</span><span class="entry-sign" aria-hidden="true"></span></summary>
+              <div class="entry-more"><div class="entry-text">
+                <p>The agents run the farm around the clock. I built the physics simulation and the machine learning: a physics-informed neural network, a contextual bandit that picks the strategy, and the plant image models.</p>
+                <p class="tech">Python, PyTorch, CLIP, YOLO, FastAPI, Azure</p>
+                <div class="actions"><a href="https://github.com/cryptic-mortal/demeter">View Demeter code</a></div>
+              </div></div>
+            </details>
+            <details class="entry" id="work/queue">
+              <summary class="entry-bar"><h4>ThreadSafe Queue</h4><span class="what">A concurrent queue with a lock at each end</span><span class="with">C++</span><span class="entry-sign" aria-hidden="true"></span></summary>
+              <div class="entry-more"><div class="entry-text">
+                <p>A producer and a consumer can work at once, because each end has its own lock.</p>
+                <p class="tech">C++, fine-grained locking</p>
+                <div class="actions"><a href="https://github.com/cryptic-mortal/ThreadSafe-Queue">View ThreadSafe Queue code</a></div>
+              </div>
+<!-- include src/figures/queue.html -->
+              </div>
+            </details>
+            <details class="entry" id="work/dungeon-master">
+              <summary class="entry-bar"><h4>Dungeon Master</h4><span class="what">An AI game master</span><span class="with">Python, LangChain</span><span class="entry-sign" aria-hidden="true"></span></summary>
+              <div class="entry-more"><div class="entry-text">
+                <p>Five agents run the story and remember what you did.</p>
+                <p class="tech">Python, LangChain, Gemini, ChromaDB</p>
+                <div class="actions"><a href="https://github.com/cryptic-mortal/Dungeon-Master">View Dungeon Master code</a></div>
+              </div></div>
+            </details>
+            <details class="entry" id="work/notifications">
+              <summary class="entry-bar"><h4>Smart notifications</h4><span class="what">Gold at Kriti 2026, built under SpeakX</span><span class="with">Python, LLMs</span><span class="entry-sign" aria-hidden="true"></span></summary>
+              <div class="entry-more"><div class="entry-text">
+                <p>Decides who to notify, what to say and when.</p>
+                <p class="tech">Python, LLMs, user segmentation</p>
+                <div class="actions"><a href="https://github.com/cryptic-mortal/speakx">View Smart notifications code</a></div>
+              </div></div>
+            </details>
+            <details class="entry" id="work/surveillance">
+              <summary class="entry-bar"><h4>Smart surveillance</h4><span class="what">Person recognition on CCTV</span><span class="with">Python, YOLO</span><span class="entry-sign" aria-hidden="true"></span></summary>
+              <div class="entry-more"><div class="entry-text">
+                <p>Finds people on CCTV and recognises them when they come back.</p>
+                <p class="tech">Python, YOLO, InsightFace</p>
+                <div class="actions"><a href="https://github.com/cryptic-mortal/CCTV-Face-Detection---Verfication">View Smart surveillance code</a></div>
+              </div></div>
+            </details>
+            <details class="entry" id="work/from-scratch">
+              <summary class="entry-bar"><h4>ML from scratch</h4><span class="what">Methods built from the maths up</span><span class="with">Python, Jupyter</span><span class="entry-sign" aria-hidden="true"></span></summary>
+              <div class="entry-more"><div class="entry-text">
+                <p>Covers regression, Gaussian processes and spectral clustering.</p>
+                <p class="tech">Python, Jupyter</p>
+                <div class="actions"><a href="https://github.com/cryptic-mortal/from-scratch">View ML from scratch code</a></div>
+              </div></div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="resume" aria-labelledby="resume-h">
+        <div class="head">
+          <div>
+            <h2 class="title" id="resume-h" tabindex="-1">Resume</h2>
+            <p class="lead">Computer science at IIT Guwahati, class of 2028.</p>
+          </div>
+          <a class="button" href="./Manthan-Bagade-Resume.pdf" download>Download resume (PDF)</a>
+        </div>
+        <div class="resume-grid">
+          <div>
+            <h3 class="sub">Leadership, education and achievements</h3>
+            <ol class="years">
+              <li><time>2026</time><ul>
+                <li><h4>Machine Learning Head, Coding Club, IIT Guwahati</h4><p class="when">April 2026 to present</p><p>Leading a core team of 20 juniors through ML and deep learning projects.</p></li>
+                <li class="plain">Gold, Kriti 2026, Smart Notification Challenge (SpeakX)</li>
+                <li class="plain">Top 55 teams, Microsoft AI Unlocked hackathon</li>
+              </ul></li>
+              <li><time>2025</time><ul>
+                <li class="plain">Bronze among 23 IITs, Inter IIT Tech Meet 14.0 (Pathway)</li>
+              </ul></li>
+              <li><time>2024</time><ul>
+                <li><h4>B.Tech, Computer Science and Engineering</h4><p class="when">2024 to present</p><p>IIT Guwahati. CGPA&nbsp;9.5</p></li>
+                <li class="plain">All India Rank 490, JEE Advanced, of 1.8 lakh+ students</li>
+                <li class="plain">All India Rank 875, JEE Main, of 14.5 lakh+ students</li>
+                <li><h4>Senior Secondary, CBSE</h4><p>96.0%</p></li>
+              </ul></li>
+              <li><time>2023</time><ul>
+                <li class="plain">SAT 1490/1600, 97th percentile worldwide</li>
+              </ul></li>
+              <li><time>2022</time><ul>
+                <li><h4>Secondary, ICSE</h4><p>95.5%</p></li>
+              </ul></li>
+            </ol>
+          </div>
+          <div>
+            <h3 class="sub">Competitive programming</h3>
+            <!-- AtCoder figures: public profile, checked 24 Dec 2026. -->
+            <h4 class="judge">Codeforces: Expert, peak 1600</h4>
+            <dl class="stats">
+              <div><dt>Problems solved</dt><dd>383</dd></div>
+              <div><dt>Best global rank, Round 1099 (Div.&nbsp;2)</dt><dd>1,012</dd></div>
+            </dl>
+            <h4 class="judge">AtCoder: peak 835</h4>
+            <dl class="stats">
+              <div><dt>Best global rank, ABC 472</dt><dd>728</dd></div>
+              <div><dt>Global rank, ABC 464</dt><dd>1,613</dd></div>
+            </dl>
+            <div class="skills">
+              <h3 class="sub">Skills</h3>
+              <dl>
+                <dt>Languages</dt><dd>C, C++, Python, MySQL, Verilog</dd>
+                <dt>Machine learning</dt><dd>PyTorch, Scikit-Learn, NumPy, Pandas</dd>
+                <dt>Working knowledge</dt><dd>LangChain, LangGraph, YOLO</dd>
+                <dt>Tools</dt><dd>Linux, Git, LaTeX</dd>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="writing" aria-labelledby="writing-h">
+        <h2 class="title" id="writing-h" tabindex="-1">Writing</h2>
+        <p class="lead">Things I figured out, written down before I forget. All three are upcoming.</p>
+        <ul class="posts">
+          <li><h3>Why my poker solver got slower on 8 threads</h3><div><p>Four threads hit 6.3 million games a second. Eight managed four million.</p><p class="from">Upcoming, from <a href="#work/nashcore">NashCore</a></p></div></li>
+          <li><h3>Two mutexes and a dummy node</h3><div><p>How a thread-safe queue lets producers and consumers stay out of each other’s way.</p><p class="from">Upcoming, from <a href="#work/queue">ThreadSafe Queue</a></p></div></li>
+          <li><h3>What a processor does when it has to wait</h3><div><p>Hazards, stalls and forwarding, from building a RISC-V pipeline.</p><p class="from">Upcoming, from <a href="#work/mnemos32">MNEMOS32</a></p></div></li>
+        </ul>
+      </section>
+
+      <section class="view" id="contact" aria-labelledby="contact-h">
+        <h2 class="title" id="contact-h" tabindex="-1">Contact</h2>
+        <p class="lead">Hiring, building something, or stuck on a difficult problem? Write to me.</p>
+        <div class="contact-grid">
+          <div>
+            <a class="mail" href="mailto:manthanbagade24@gmail.com">manthanbagade24@gmail.com</a>
+            <div class="actions">
+              <a class="button" href="mailto:manthanbagade24@gmail.com">Email me</a>
+              <button class="button quiet needs-js" type="button" id="copy">Copy address</button>
+            </div>
+            <p class="status" id="status" role="status"></p>
+          </div>
+          <ul class="places">
+            <li><span>GitHub</span><a href="https://github.com/cryptic-mortal">cryptic-mortal</a></li>
+            <li><span>LinkedIn</span><a href="https://linkedin.com/in/manthan-bagade">manthan-bagade</a></li>
+            <li><span>Codeforces</span><a href="https://codeforces.com/profile/cryptic-mortal">cryptic-mortal</a></li>
+            <li><span>Resume</span><a href="./Manthan-Bagade-Resume.pdf" download>Download the PDF</a></li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p>Systems, ML and a bit of competitive programming.</p>
+      <ul>
+        <li><a href="https://github.com/cryptic-mortal">GitHub</a></li>
+        <li><a href="https://linkedin.com/in/manthan-bagade">LinkedIn</a></li>
+        <li><a href="mailto:manthanbagade24@gmail.com">Email</a></li>
+      </ul>
+    </footer>
+  </div>
+</div>
+
+<script>
+<!-- include src/site.js -->
+</script>
+<script type="module" src="/src/main.ts"></script>
+</body>
 </html>
