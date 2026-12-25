@@ -26,3 +26,6 @@ dist-ssr
 # Private design notes and old site: never upload
 design/
 .claude/
+
+# Posts deleted in the blog editor
+content/.trash/

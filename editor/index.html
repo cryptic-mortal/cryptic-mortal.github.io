@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog editor</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<script>try { if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}</script>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&family=Literata:opsz,wght@7..72,400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/src/styles/site.css">
+<link rel="stylesheet" href="./editor.css">
+</head>
+<body>
+<aside class="files">
+  <h1>Blog editor</h1>
+  <div class="new">
+    <button class="button quiet" type="button" data-new="writing">New essay</button>
+    <button class="button quiet" type="button" data-new="cp">New CP post</button>
+  </div>
+  <input id="search" type="search" placeholder="Search titles and tags" aria-label="Search posts">
+  <div id="list"></div>
+</aside>
+
+<form class="write" id="form" autocomplete="off">
+  <div class="bar">
+    <select name="status" aria-label="Status">
+      <option value="draft">Draft</option><option value="upcoming">Upcoming</option><option value="published">Published</option>
+    </select>
+    <button class="button" type="submit" id="save">Save</button>
+    <button class="text" type="button" id="delete">Delete</button>
+    <p id="state" role="status"></p>
+  </div>
+  <p class="notice" id="backup" hidden>You have unsaved changes from last time. <button class="text" type="button" id="restore">Restore them</button> <button class="text" type="button" id="discard">Discard them</button></p>
+  <p class="notice" id="problems" hidden></p>
+  <input class="big" name="title" placeholder="Title" aria-label="Title">
+  <div class="fields">
+    <label class="wide">Summary <input name="summary"></label>
+    <label class="wide">Tags, separated by commas <input name="tags" placeholder="dp, graphs"></label>
+    <div class="wide" id="tag-picks" aria-label="Tags you have used"></div>
+    <label>Date <input name="date" type="date"></label>
+    <label>URL name <input name="slug" spellcheck="false"></label>
+    <label data-for="writing">Project <select name="project"></select></label>
+    <label data-for="cp">Rating <input name="rating" inputmode="numeric"></label>
+    <label data-for="cp" class="wide">Problem link <input name="problem" type="text" inputmode="url" placeholder="https://codeforces.com/..."></label>
+  </div>
+  <div class="tools" role="toolbar" aria-label="Insert">
+    <button type="button" data-insert="**|**">Bold</button>
+    <button type="button" data-insert="$|$">Math</button>
+    <button type="button" data-insert="&#10;$$&#10;|&#10;$$&#10;">Math block</button>
+    <button type="button" data-insert="&#10;```cpp&#10;|&#10;```&#10;">Code</button>
+    <button type="button" data-insert="&#10;::: hint&#10;|&#10;:::&#10;">Hint</button>
+    <button type="button" data-insert="&#10;::: failed&#10;|&#10;:::&#10;">Failed attempt</button>
+    <button type="button" data-insert="&#10;::: solution&#10;|&#10;:::&#10;">Solution</button>
+    <button type="button" id="image">Image</button>
+    <input type="file" id="file" accept="image/*" hidden>
+  </div>
+  <textarea name="body" aria-label="Post" placeholder="Write in Markdown. Paste or drop images here."></textarea>
+</form>
+
+<div class="preview"><iframe id="frame" title="Preview" src="/__blog/frame"></iframe></div>
+<script type="module" src="./editor.ts"></script>
+</body>
+</html>

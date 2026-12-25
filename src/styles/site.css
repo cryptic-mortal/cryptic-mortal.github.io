@@ -152,10 +152,31 @@ summary:hover .entry-sign::before, summary:hover .entry-sign::after { background
 .skills dd { margin-bottom: 14px; font: 500 17px/1.45 var(--ui); }
 
 /* Writing */
-.posts { margin-top: 44px; border-top: 1px solid var(--line); }
+.posts { margin-top: 28px; border-top: 1px solid var(--line); }
 .posts li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 12px 64px; padding: 28px 0 30px; border-bottom: 1px solid var(--line); }
-.posts h3 { max-width: 18em; font: 600 25px/1.25 var(--ui); letter-spacing: -.015em; text-wrap: balance; }
+.posts h4 { max-width: 18em; font: 600 25px/1.25 var(--ui); letter-spacing: -.015em; text-wrap: balance; }
 .posts .from { margin-top: 10px; color: var(--muted); font: 400 16px/1.5 var(--ui); }
+.posts h4 a { color: inherit; text-decoration: none; }
+.posts h4 a:hover { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; }
+.tabs { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 6px 28px; font: 400 18px/1.4 var(--ui); }
+.tabs a { padding: 4px 0; color: var(--muted); text-decoration: none; }
+.tabs a:hover { color: var(--ink); }
+.tabs a[aria-current] { color: var(--ink); font-weight: 600; box-shadow: 0 3px var(--accent); }
+.tagged { margin-top: 24px; font-family: var(--ui); }
+.tagged a { margin-left: 14px; }
+.panel { margin-top: 36px; }
+.js .panel { margin-top: 0; }
+.js .by-tag .panel { margin-top: 36px; }
+.js .panel .sub { display: none; }
+.js .by-tag .panel .sub { display: block; }
+.tags { display: flex; flex-wrap: wrap; gap: 2px 16px; margin-top: 10px; font: 400 16px/1.5 var(--ui); }
+.posts .tags li { display: block; padding: 0; border: 0; }
+.tags a { color: var(--muted); }
+.tags a:hover { color: var(--ink); }
+.cp-posts > li { grid-template-columns: minmax(0, 1fr) minmax(0, .7fr) 250px; gap: 4px 24px; align-items: baseline; padding: 13px 0; }
+.cp-posts h4 { max-width: none; font-size: 19px; line-height: 1.4; letter-spacing: 0; }
+.cp-posts .tags, .cp-posts .from { margin-top: 0; }
+.cp-posts .from { text-align: right; font-variant-numeric: tabular-nums; }
 
 /* Contact */
 .contact-grid { margin-top: 48px; display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 48px 72px; align-items: start; }
@@ -224,7 +245,8 @@ summary:hover .entry-sign::before, summary:hover .entry-sign::after { background
   .js .playable .entry-bar { min-height: 0; }
   .entry[open]::before { left: -20px; }
   .years > li { grid-template-columns: 62px minmax(0, 1fr); }
-  .posts li { grid-template-columns: minmax(0, 1fr); }
+  .posts > li { grid-template-columns: minmax(0, 1fr); }
+  .cp-posts .from { text-align: left; }
   .mail { font-size: clamp(20px, 6.2vw, 31px); }
   .foot { margin-top: 72px; }
 }

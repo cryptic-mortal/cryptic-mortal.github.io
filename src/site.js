@@ -31,6 +31,7 @@
       r.row.open = true;
       setTimeout(function () { root.classList.remove('still'); }, 100);
     }
+    if (r.view === 'writing') filterPosts(r.key);
     current = r.key;
     if (!first) {
       var target = (r.row && r.row.querySelector('summary')) || $(r.view + '-h');
@@ -40,6 +41,27 @@
     else if (r.row) r.row.scrollIntoView();
     else window.scrollTo(0, 0);
     clicked = false;
+  }
+  /* #writing shows essays, #writing/cp the other list, #writing/tag/dp both lists with only that tag. */
+  function filterPosts(key) {
+    var tag = null;
+    if (key.indexOf('writing/tag/') === 0) try { tag = decodeURIComponent(key.slice(12)); } catch (e) {}
+    var panel = key === 'writing/cp' ? 'cp' : 'writing';
+    $('writing').classList.toggle('by-tag', tag !== null);
+    $('tagged').hidden = tag === null;
+    $('tagged').querySelector('strong').textContent = tag;
+    document.querySelectorAll('.tabs a').forEach(function (a) {
+      if (tag === null && a.hash === (panel === 'cp' ? '#writing/cp' : '#writing')) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+    document.querySelectorAll('.panel').forEach(function (p) {
+      var shown = 0;
+      p.querySelectorAll('[data-tags]').forEach(function (li) {
+        li.hidden = tag !== null && li.dataset.tags.split(' ').indexOf(tag) < 0;
+        if (!li.hidden) shown++;
+      });
+      p.hidden = tag === null ? p.dataset.panel !== panel : !shown;
+    });
   }
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href^="#"]');

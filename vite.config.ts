@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
+import { blog } from './blog/plugin.ts'
 
 /** Replaces `<!-- include path -->` in index.html with that file, so each figure lives in its own file. */
 const includes: Plugin = {
@@ -16,5 +17,5 @@ const includes: Plugin = {
 
 export default defineConfig({
   base: './',
-  plugins: [react(), includes],
+  plugins: [react(), includes, blog()],
 })
