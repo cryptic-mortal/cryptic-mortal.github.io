@@ -68,6 +68,12 @@
             <li><a href="#work/mnemos32"><strong>MNEMOS32</strong><span>Dual-core RISC-V processor in Verilog</span><span class="amount">Two cores kept in sync</span></a></li>
           </ul>
         </div>
+        <div class="selected">
+          <h3 class="sub">Open source</h3>
+          <ul>
+            <li><a href="#work/lrvx"><strong>lrvx</strong><span>Bug fix in a C++ trading framework</span><span class="amount">Merged, Dec 2026</span></a></li>
+          </ul>
+        </div>
       </section>
 
       <section class="view" id="work" aria-labelledby="work-h">
@@ -161,6 +167,21 @@
                 </div>
 <!-- include src/figures/mnemos.html -->
               </div>
+            </details>
+          </div>
+        </div>
+
+        <div class="group">
+          <h3 class="sub">Open source</h3>
+          <div class="rows">
+            <details class="entry" id="work/lrvx">
+              <summary class="entry-bar"><h4>lrvx</h4><span class="what">Fixed moving averages that got stuck on NaN</span><span class="with">Merged, Dec 2026</span><span class="entry-sign" aria-hidden="true"></span></summary>
+              <div class="entry-more"><div class="entry-text">
+                <p>lrvx is a C++ framework for building trading systems. One infinite price turned its running sum into NaN, even after that price had left the window.</p>
+                <p>My fix keeps infinite values out of the sum and counts them separately. Bollinger Bands and CCI share the same code, so it fixed them too.</p>
+                <p class="tech">C++, technical indicators, batch and streaming tests</p>
+                <div class="actions"><a href="https://github.com/lrvx/lrvx/pull/846">View PR #846</a></div>
+              </div></div>
             </details>
           </div>
         </div>
