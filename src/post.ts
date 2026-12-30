@@ -22,3 +22,22 @@ document.addEventListener('click', async (e) => {
   }
   setTimeout(() => { button.textContent = 'Copy' }, 1600)
 })
+
+// GoatCounter records the visit and gives back the count. The editor and dev server are left out.
+const counter = 'https://cryptic-mortal.goatcounter.com'
+async function showViews() {
+  const script = document.createElement('script')
+  script.async = true
+  script.src = 'https://gc.zgo.at/count.js'
+  script.dataset.goatcounter = counter + '/count'
+  document.head.append(script)
+
+  const path = new URL(document.querySelector<HTMLLinkElement>('link[rel=canonical]')!.href).pathname
+  const res = await fetch(`${counter}/counter/${encodeURIComponent(path)}.json`)
+  if (!res.ok) return // no views yet
+  const { count } = await res.json()
+  const views = document.createElement('span')
+  views.textContent = `${count} ${count === '1' ? 'view' : 'views'}`
+  document.querySelector('.post-meta')!.append(views)
+}
+if (import.meta.env.PROD) showViews().catch(() => { /* blocked or offline */ })
